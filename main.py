@@ -67,6 +67,10 @@ def main():
                    "bank transfer", "11 x $100"):
         assert needle.lower() in lower, f"plan is missing: {needle}"
     assert "11" in text and "45" in text, "plan must show outreach and buyers"
+    # No-hype guard: a plan a newcomer can follow must not promise
+    # guaranteed, passive or secret money.
+    for hype in ("guaranteed", "passive", "secret"):
+        assert hype not in lower, f"plan contains hype word: {hype}"
     text.encode("utf-8")
 
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
